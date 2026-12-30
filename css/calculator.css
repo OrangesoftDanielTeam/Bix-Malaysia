@@ -1,0 +1,61 @@
+/* BIX Calculator, scoped to .pg-calc. Loaded after theme.css, which holds the tokens, .pt title, .cb header bar, .h-card and .fd fields. */
+.pg-calc [hidden]{display:none!important}
+.cal-pt .pt-art{top:-41px}
+.cal-pt .a1{left:25px;top:3px;width:155px;height:155px}.cal-pt .a2{left:108px;top:19px;width:118px;height:118px}
+.cal-pt .a3{left:0;top:0;width:275px;height:169px}.cal-pt .a4{left:5px;top:4px;width:265px;height:161px;object-fit:contain}
+#calcw{display:flex;flex-direction:column;gap:24px;margin-top:48px;color:var(--ink)}
+.cc{scroll-margin-top:96px}.cc .cb{justify-content:flex-start;gap:12px}.c-pu .cb{background:var(--purple)}.c-ma .cb{background:var(--magenta)}.c-gr .cb{background:#719e32}.c-or .cb{background:var(--orange)}
+.step{flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:8px;background:#fff;color:var(--purple);font-weight:700;font-size:16px}
+.cc-b{display:flex;flex-direction:column;gap:16px;padding:16px}
+.pg-calc .fd{gap:6px}.pg-calc .fd label,.pg-calc dt,.pg-calc .l{display:flex;flex-wrap:wrap;align-items:center;gap:0 4px;font-weight:600;font-size:15px;line-height:1.5;color:var(--ink)}.pg-calc .req{margin:0}
+.pg-calc .fd [aria-invalid=true]{border-color:var(--magenta)}
+/* number field with a unit block */
+.pg-calc .adorn{display:flex;height:48px;border:1px solid var(--line-strong);border-radius:8px;background:#fff;overflow:hidden;transition:border-color .2s,box-shadow .2s}.adorn:focus-within{border-color:var(--cyan);box-shadow:0 0 0 3px #00bfd640}.pg-calc .adorn:has([aria-invalid=true]){border-color:var(--magenta)}
+.adorn>span{flex:none;display:grid;place-items:center;padding:0 16px;background:var(--soft);color:var(--muted);font-weight:600;font-size:14px}.adorn>span:first-child{border-right:1px solid var(--line-strong)}.adorn>span:last-child{border-left:1px solid var(--line-strong)}
+.pg-calc .fd .adorn input{flex:1;height:46px;border:0;border-radius:0;box-shadow:none!important}
+/* help tooltip */
+.tip{position:relative;flex:none;width:14px;height:14px;padding:0;border:0;border-radius:50%;background:url(../assets/figma/ui/question.svg) center no-repeat;cursor:help}
+.tip::before{content:"";position:absolute;inset:-5px}
+.tip::after{content:attr(data-tip);position:absolute;z-index:40;left:50%;bottom:calc(100% + 6px);transform:translateX(-50%);width:max-content;max-width:240px;padding:8px 12px;border-radius:8px;background:var(--ink);color:#fff;font-weight:500;font-size:13px;line-height:19px;text-align:left;white-space:normal;visibility:hidden;opacity:0;pointer-events:none;transition:opacity .15s}
+.tip.start::after{left:-12px;transform:none}.tip.end::after{left:auto;right:-12px;transform:none}.tip:hover::after,.tip:focus-visible::after{visibility:visible;opacity:1}
+/* 1 select security */
+.sugg{position:absolute;z-index:30;left:0;right:0;top:calc(100% + 4px);max-height:300px;overflow:auto;padding:4px;background:#fff;border:1px solid var(--line);border-radius:8px;box-shadow:0 12px 32px #1e1e1e29}
+.sugg button{display:block;width:100%;padding:8px 12px;border:0;border-radius:4px;background:none;color:var(--ink);font-weight:600;font-size:14px;line-height:1.5;text-align:left;cursor:pointer}.sugg button:hover,.sugg button:focus-visible{background:var(--cyan-50)}.sugg small{display:block;font-weight:500;font-size:13px;color:var(--muted)}
+.sec-card{display:flex;flex-direction:column;gap:12px;padding:16px;border-radius:12px;background:var(--purple-50)}
+.shead{display:flex;flex-wrap:wrap;align-items:center;gap:4px 24px}.shead h3{flex:1;margin:0;font-weight:700;font-size:16px;line-height:1.5;color:var(--ink)}
+.chg{padding:0;border:0;background:none;color:var(--ink);font-weight:600;font-size:14px;line-height:1.5;cursor:pointer}.chg:hover{color:var(--cyan-d);text-decoration:underline}
+.secgrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;margin:0}.secgrid>div{display:flex;flex-direction:column;gap:4px!important}.secgrid dd{margin:0;font-weight:700;font-size:18px;line-height:25px;overflow-wrap:anywhere}
+.secgrid .ed{display:none;font-weight:400}.manual .ed{display:block}.manual .ro{display:none}
+/* 2 input details */
+.igrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.grp{display:flex;flex-direction:column;gap:12px;padding:16px;border-radius:12px;background:var(--magenta-50)}.grp h3{margin:0;font-weight:700;font-size:16px;line-height:1.5;color:var(--purple)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.go{display:flex;flex-direction:column;align-items:center;gap:12px}.go .bt{width:280px;max-width:100%;height:48px}.pg-calc .bt:disabled{opacity:.45;cursor:not-allowed}.go .bt:disabled:hover{background:var(--ink)}.bt:disabled img{transform:none!important}
+.hint{margin:0;font-weight:500;font-size:13px;line-height:19px;color:var(--muted)}.hint:empty{display:none}
+.reset{display:inline-flex;align-items:center;gap:4px;padding:0;border:0;background:none;color:var(--ink);font-weight:700;font-size:14px;line-height:1.5;cursor:pointer}.reset:hover{text-decoration:underline}
+.spin{width:16px;height:16px;border-radius:50%;border:2px solid #ffffff66;border-top-color:#fff;animation:sp .7s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
+/* results */
+.metrics,.trc-out{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.metrics>div,.trc-out>div{display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-width:0;padding:16px;border-radius:12px}
+.metrics b{font-weight:700;font-size:32px;line-height:1.3;overflow-wrap:anywhere}.metrics small{font-weight:500;font-size:13px;line-height:19px}
+.m1{background:var(--cyan-50)}.m1 b{color:var(--cyan-d)}.m2{background:var(--orange-50)}.m2 b{color:#c67618}.m3{background:var(--purple-50)}.m3 b{color:var(--purple)}
+.sgrid,.tr{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}.sgrid>div,.tr>div{display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-width:0;padding:12px;border-radius:12px;background:var(--soft)}
+.sgrid b{font-weight:700;font-size:18px;line-height:25px}.sh3{display:flex;align-items:center;gap:4px;margin:0;font-weight:700;font-size:16px;line-height:1.5;color:var(--ink)}
+.tr{grid-template-columns:repeat(4,minmax(0,1fr))}.tr b,.trc-out b{font-weight:700;font-size:24px;line-height:1.35}.tr .hi{background:#f4f9ec}.pos{color:var(--green-700)}.neg{color:var(--magenta)}
+.fnote{margin:0;font-weight:500;font-size:13px;line-height:19px;color:var(--muted)}
+/* cash flow timeline */
+.cfctl{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px}.cfseg{display:flex;flex-wrap:wrap;gap:8px}
+.cfseg button{height:40px;padding:0 16px;border:1px solid var(--line-strong);border-radius:8px;background:#fff;color:var(--ink);font-weight:700;font-size:14px;cursor:pointer;transition:border-color .2s,background .2s}.cfseg button:hover{border-color:var(--cyan-d)}.cfseg button[aria-pressed=true]{background:var(--cyan-d);border-color:var(--cyan-d);color:#fff}
+.cfnote{font-weight:500;font-size:13px;line-height:19px;color:var(--muted)}
+.chart-wrap{position:relative;min-width:0}.cf-scroll{overflow-x:auto;overflow-y:hidden}.cf-scroll svg{display:block}
+.gl{fill:var(--line)}.gl.z{fill:var(--line-strong)}.cf-scroll text{font-weight:500;font-size:13px;fill:var(--ink)}.cf-scroll .ax{fill:var(--muted)}.cf-scroll .xl{font-weight:400;font-size:14px}
+.hit{fill:transparent}.b1{fill:var(--cyan)}.b2{fill:var(--orange)}.cf-bar{cursor:pointer;outline:0}.cf-bar:is(:hover,:focus) :is(.b1,.b2){filter:brightness(.93)}.cf-bar:focus-visible .hit{stroke:var(--orange);stroke-width:2}
+.cf-tip{position:absolute;z-index:15;display:grid;gap:2px;min-width:210px;padding:8px 12px;border-radius:8px;background:var(--ink);color:#fff;font-weight:500;font-size:13px;line-height:19px;pointer-events:none}.cf-tip .tt{margin-top:4px;padding-top:4px;border-top:1px solid #ffffff40;font-weight:700}
+.legend{display:flex;flex-wrap:wrap;gap:8px 24px;font-size:14px;line-height:1.5}.legend span{display:flex;align-items:center;gap:8px}.legend i{width:12px;height:12px;border-radius:2px}.k1{background:var(--cyan)}.k2{background:var(--orange)}
+/* actions, total return calculator */
+.actrow,.pdfwrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 16px}.pdfwrap small{font-weight:500;font-size:13px;color:var(--muted)}
+.bt-line{border:1px solid var(--ink);background:#fff;color:var(--ink)}.bt-line:hover:not(:disabled){background:var(--cyan-50)}.bt-line:hover img{transform:none}#trcBtn img{transform:rotate(180deg)}#trcBtn[aria-expanded=true] img{transform:none}
+.collapse{display:grid;grid-template-rows:0fr;margin-top:-24px;transition:grid-template-rows .35s cubic-bezier(.2,.8,.2,1),margin .35s}.collapse.open{grid-template-rows:1fr;margin-top:0}.collapse>.inner{min-height:0;overflow:hidden;visibility:hidden;transition:visibility 0s .35s}.collapse.open>.inner{visibility:visible;transition-delay:0s;margin:0 -24px -28px;padding:0 24px 28px}
+.trgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}#trcCalc{align-self:flex-start}.trc-out{grid-template-columns:repeat(2,minmax(0,1fr))}.trc-out>div{background:var(--orange-50)}.trc-out b{color:var(--purple)}
+@media (max-width:1260px){.sgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:980px){.secgrid{grid-template-columns:repeat(3,minmax(0,1fr))}.igrid{grid-template-columns:1fr}.trgrid,.tr{grid-template-columns:repeat(2,minmax(0,1fr))}#calcw{margin-top:24px}}
+@media (max-width:620px){.metrics,.two,.trgrid,.trc-out,.tr{grid-template-columns:1fr}.secgrid,.sgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.shead h3{flex:1 0 100%}.metrics b{font-size:28px}.actrow .bt,.pdfwrap{width:100%}.collapse.open>.inner{margin-inline:-16px;padding-inline:16px}.tip::after{max-width:200px}}
+@media (prefers-reduced-motion:reduce){.collapse,.collapse>.inner{transition:none}.spin{animation-duration:1.6s}}
